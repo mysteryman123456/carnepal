@@ -4,7 +4,7 @@ import { jwtVerify } from "jose";
 const PROTECTED = ["/sell", "/messages"];
 const SESSION_COOKIE = "carnepal_session";
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const needsAuth = PROTECTED.some((p) => pathname === p || pathname.startsWith(p + "/"));
   if (!needsAuth) return NextResponse.next();
